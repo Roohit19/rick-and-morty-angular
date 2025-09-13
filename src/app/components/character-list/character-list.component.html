@@ -5,7 +5,6 @@
 
   <div class="search-container mb-4">
     <div class="row g-3 align-items-center justify-content-center">
-      <!-- Name search -->
       <div class="col-md-4">
         <div class="position-relative">
           <i class="bi bi-search search-icon"></i>
@@ -14,22 +13,10 @@
             class="form-control search-input"
             placeholder="Search characters by name..."
             [(ngModel)]="filters.name"
-            (input)="onNameChange()"
+            (keyup.enter)="searchCharacters()"
           />
 
-          <ul
-            class="list-group suggestions-list"
-            *ngIf="suggestions.length > 0"
-          >
-            <li
-              class="list-group-item list-group-item-action"
-              *ngFor="let s of suggestions"
-              (click)="selectSuggestion(s)"
-            >
-              {{ s }}
-            </li>
-          </ul>
-        </div>
+         </div>
       </div>
 
       <div class="col-md-3">

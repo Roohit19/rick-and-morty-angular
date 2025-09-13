@@ -8,7 +8,6 @@ import { CharacterService } from '../../services/character.service';
 })
 export class CharacterListComponent implements OnInit {
   characters: any[] = []; 
-  suggestions: string[] = []; 
   filters = { name: '', species: '', gender: '' }; 
   errorMessage = '';
   isLoading = false;
@@ -28,14 +27,12 @@ export class CharacterListComponent implements OnInit {
         this.isLoading = false;
 
       
-        if (params?.name) {
-          this.suggestions = this.characters.map((c) => c.name);
-        }
+        
       },
       error: (err) => {
         this.characters = [];
         this.isLoading = false;
-        this.suggestions = [];
+      
         if (err && err.status === 404) {
           this.errorMessage = 'No characters found.';
         } else {
@@ -60,20 +57,6 @@ export class CharacterListComponent implements OnInit {
       this.loadCharacters(params);
     }
   }
-
-  onNameChange(): void {
-    const name = (this.filters.name || '').trim();
-    if (name.length > 1) {
-    
-      this.loadCharacters({ name });
-    } else {
-      this.suggestions = [];
-    }
-  }
-
-  selectSuggestion(name: string): void {
-    this.filters.name = name;
-    this.suggestions = [];
-    this.loadCharacters({ name });
-  }
+ 
+  
 }
